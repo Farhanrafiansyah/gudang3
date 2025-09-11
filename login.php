@@ -13,7 +13,7 @@
   <title>Aplikasi Persediaan Barang Gudang Material dengan PHP 8 dan MySQLi</title>
 
   <!-- Favicon icon -->
-  <link rel="icon" href="assets/img/favicon.png" type="image/x-icon" />
+  <link rel="icon" href="assets/img/logo.jpg" type="image/x-icon" />
 
   <!-- Fonts and icons -->
   <script src="assets/js/plugin/webfont/webfont.min.js"></script>
@@ -85,7 +85,7 @@
   <div class="wrapper wrapper-login">
     <div class="container container-login animated fadeIn">
       <!-- logo -->
-      <div class="text-center mb-4"><img src="assets/img/logo.png" alt="Logo" width="95px"></div>
+      <div class="text-center mb-4"><img src="assets/img/logo.jpg" alt="Logo" width="95px"></div>
       <!-- judul -->
       <h3 class="text-center">Aplikasi Persediaan Barang <br>Gudang Material</h3>
       <!-- form login -->

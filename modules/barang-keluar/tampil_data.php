@@ -81,7 +81,7 @@ function getHariIndonesia($tanggal) {
           <?php 
             if (isset($_SESSION['hak_akses'])) { 
             ?>
-                <a href="?module=form_entri_barang_keluar&type=keluar" class="btn btn-secondary btn-round mr-2">
+                <a href="?module=form_entri_barang_keluar&type=keluar" class="btn btn-candy-green btn-round mr-2">
                   <span class="btn-label"><i class="fa fa-sign-out-alt mr-2"></i></span> Barang Keluar
                 </a>
                 <a href="?module=form_entri_barang_keluar&type=pinjam" class="btn btn-warning btn-round">
@@ -248,6 +248,18 @@ function getHariIndonesia($tanggal) {
     .hide-table-padding td { padding: 0 !important; background: #fff; }
     .aksi-row { background: #f8f9fa; }
     .accordion-toggle.table-active, .accordion-toggle:active, .accordion-toggle:focus { background: #e9ecef !important; }
+    /* Candy green button style (applied to .btn-candy-green) */
+    .btn-candy-green {
+      background: linear-gradient(180deg, #9be7b6 0%, #6fdc92 100%);
+      border-color: #5dd07d;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(111,220,146,0.25);
+    }
+    .btn-candy-green:hover, .btn-candy-green:focus {
+      background: linear-gradient(180deg, #86e3a7 0%, #54c86f 100%);
+      border-color: #44bd5f;
+      color: #fff;
+    }
   </style>
   <script>
   document.addEventListener('DOMContentLoaded', function() {

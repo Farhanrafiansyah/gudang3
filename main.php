@@ -71,12 +71,15 @@ else { ?>
         <!-- Logo Header -->
         <div class="logo-header" data-background-color="purple">
           <!-- Logo Brand -->
-          <a href="?module=dashboard" class="logo">
-            <div class="navbar-brand">
-              <span><i class="fab fa-gofore fa-lg text-warning"></i></span>
-              <span class="text-white">udang Material</span>
-            </div>
-          </a>
+         <a href="?module=dashboard" class="logo">
+  <div class="navbar-brand">
+    <span>
+      <img src="assets/img/logo.jpg" alt="Logo" style="height:25px; margin-left:5px;">
+    </span>
+    <span class="text-white brand-text">Gudang RAFATEK</span>
+  </div>
+</a>
+
           <!-- Navbar Toggler -->
           <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon">
