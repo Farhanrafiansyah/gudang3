@@ -104,7 +104,6 @@ else {
                 <th class="text-center">Serial Number</th>
                 <th class="text-center">Nama Keranjang</th>
                 <th class="text-center">Rak</th>
-                <th class="text-center">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -118,33 +117,48 @@ else {
                                              ORDER BY k.id_keranjang DESC")
                                               or die('Ada kesalahan pada query tampil data : ' . mysqli_error($mysqli));
               // ambil data hasil query
-              while ($data = mysqli_fetch_assoc($query)) { ?>
-                <!-- tampilkan data -->
-                <tr>
+              while ($data = mysqli_fetch_assoc($query)) { 
+                $idKeranjang = htmlspecialchars($data['id_keranjang']);
+                ?>
+                <!-- tampilkan data dengan accordion toggle -->
+                <tr class="accordion-toggle collapsed" data-toggle="collapse" data-target="#aksi-<?php echo $idKeranjang; ?>" aria-expanded="false" style="cursor:pointer;">
                   <td width="30" class="text-center"><?php echo $no++; ?></td>
                   <td width="100" class="text-center"><?php echo $data['kode_keranjang']; ?></td>
                   <td class="text-center">
-                        <div class="d-flex justify-content-center">
-                          <img src="libs/barcode.php?text=<?php echo urlencode($data['kode_keranjang']); ?>&codetype=code128&size=30&print=true" 
-                               alt="Barcode <?php echo $data['kode_keranjang']; ?>"
-                               class="img-fluid" 
-                               style="max-height: 60px;"
-                               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-                          <small class="text-muted" style="display: none; font-size: 10px;">Barcode tidak tersedia</small>
-                        </div>
-                      </td>
+                    <div class="d-flex justify-content-center">
+                      <img src="libs/barcode.php?text=<?php echo urlencode($data['kode_keranjang']); ?>&codetype=code128&size=30&print=true" 
+                           alt="Barcode <?php echo $data['kode_keranjang']; ?>"
+                           class="img-fluid" 
+                           style="max-height: 60px;"
+                           onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                      <small class="text-muted" style="display: none; font-size: 10px;">Barcode tidak tersedia</small>
+                    </div>
+                  </td>
                   <td width="200"><?php echo $data['nama_keranjang']; ?></td>
                   <td width="150"><?php echo $data['nama_rak'] ? $data['nama_rak'] : '-'; ?></td>
-                  <td width="100" class="text-center">
-                    <div>
-                      <!-- tombol ubah data -->
-                      <a href="?module=form_ubah_keranjang&id=<?php echo $data['id_keranjang']; ?>" class="btn btn-icon btn-round btn-secondary btn-sm mr-md-1" data-toggle="tooltip" data-placement="top" title="Ubah">
-                        <i class="fas fa-pencil-alt fa-sm"></i>
-                      </a>
-                      <!-- tombol hapus data -->
-                      <a href="modules/keranjang/proses_hapus.php?id=<?php echo $data['id_keranjang']; ?>" onclick="return confirm('Anda yakin ingin menghapus data keranjang <?php echo $data['nama_keranjang']; ?>?')" class="btn btn-icon btn-round btn-danger btn-sm" data-toggle="tooltip" data-placement="top" title="Hapus">
-                        <i class="fas fa-trash fa-sm"></i>
-                      </a>
+                </tr>
+                <!-- Row untuk aksi yang akan muncul/tersembunyi -->
+                <tr class="hide-table-padding aksi-row" style="display:none;">
+                  <td></td>
+                  <td colspan="4" style="border-top:1px solid #dee2e6; background:#f8f9fa; padding:16px 24px;">
+                    <div id="aksi-<?php echo $idKeranjang; ?>">
+                      <div class="row">
+                        <div class="col-12">
+                          <div class="d-flex flex-wrap">
+                            <!-- tombol ubah data -->
+                            <a href="?module=form_ubah_keranjang&id=<?php echo $data['id_keranjang']; ?>" 
+                               class="btn btn-secondary btn-sm mr-2 mb-2">
+                              <i class="fas fa-pencil-alt fa-sm mr-1"></i> Ubah
+                            </a>
+                            <!-- tombol hapus data -->
+                            <a href="modules/keranjang/proses_hapus.php?id=<?php echo $data['id_keranjang']; ?>" 
+                               onclick="return confirm('Anda yakin ingin menghapus data keranjang <?php echo addslashes($data['nama_keranjang']); ?>?')" 
+                               class="btn btn-danger btn-sm mb-2">
+                              <i class="fas fa-trash fa-sm mr-1"></i> Hapus
+                            </a>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </td>
                 </tr>
@@ -155,4 +169,83 @@ else {
       </div>
     </div>
   </div>
+
+  <!-- CSS untuk styling accordion -->
+  <style>
+    .hide-table-padding td { 
+      padding: 0 !important; 
+      background: #fff; 
+    }
+    .aksi-row { 
+      background: #f8f9fa; 
+    }
+    .accordion-toggle.table-active, 
+    .accordion-toggle:active, 
+    .accordion-toggle:focus { 
+      background: #e9ecef !important; 
+    }
+    .accordion-toggle:hover {
+      background: #f8f9fa !important;
+    }
+    .accordion-toggle.collapsed {
+      cursor: pointer;
+    }
+  </style>
+
+  <!-- JavaScript untuk accordion functionality -->
+  <script>
+  // Initialize tooltips
+  $(document).ready(function() {
+    $('[data-toggle="tooltip"]').tooltip();
+  });
+
+  // Accordion functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    var toggles = document.querySelectorAll('.accordion-toggle');
+    var aksiRows = document.querySelectorAll('.aksi-row');
+    var lastOpen = null;
+    
+    toggles.forEach(function(toggle) {
+      toggle.addEventListener('click', function(e) {
+        var next = toggle.nextElementSibling;
+        
+        // Tutup semua dulu
+        aksiRows.forEach(function(row) { 
+          row.style.display = 'none'; 
+        });
+        toggles.forEach(function(t) { 
+          t.classList.remove('table-active'); 
+          t.classList.add('collapsed'); 
+        });
+        
+        // Toggle baris ini
+        if (lastOpen === next) {
+          lastOpen = null;
+        } else {
+          next.style.display = 'table-row';
+          toggle.classList.add('table-active');
+          toggle.classList.remove('collapsed');
+          lastOpen = next;
+        }
+        
+        e.stopPropagation();
+      });
+    });
+    
+    // Tutup semua jika klik di luar
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.accordion-toggle') && !e.target.closest('.aksi-row')) {
+        aksiRows.forEach(function(row) { 
+          row.style.display = 'none'; 
+        });
+        toggles.forEach(function(t) { 
+          t.classList.remove('table-active'); 
+          t.classList.add('collapsed'); 
+        });
+        lastOpen = null;
+      }
+    });
+  });
+  </script>
+
 <?php } ?>

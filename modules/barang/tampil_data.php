@@ -10,7 +10,6 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
   // panggil file database.php untuk koneksi ke database
   require_once "config/database.php";
 
-
   // menampilkan pesan sesuai dengan proses yang dijalankan
   // jika pesan tersedia
   if (isset($_GET['pesan'])) {
@@ -111,7 +110,6 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
                 <th class="text-center" width="150">Lokasi Rak</th>
                 <th class="text-center" width="120">Keranjang</th>
                 <th class="text-center" width="120">Foto</th>
-                <th class="text-center" width="150">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -130,9 +128,11 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
                                               ORDER BY a.id_barang DESC")
                                               or die('Ada kesalahan pada query tampil data : ' . mysqli_error($mysqli));
               // ambil data hasil query
-              while ($data = mysqli_fetch_assoc($query)) { ?>
-                <!-- tampilkan data -->
-                <tr>
+              while ($data = mysqli_fetch_assoc($query)) { 
+                $idBarang = htmlspecialchars($data['id_barang']);
+                ?>
+                <!-- tampilkan data dengan accordion toggle -->
+                <tr class="accordion-toggle collapsed" data-toggle="collapse" data-target="#aksi-<?php echo $idBarang; ?>" aria-expanded="false" style="cursor:pointer;">
                   <td class="text-center"><?php echo $no++; ?></td>
                   <td class="text-center">
                     <div style="padding: 5px;">
@@ -176,34 +176,41 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
                       <img src="images/<?php echo $data['foto']; ?>" 
                            alt="Foto Barang" 
                            style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px; cursor: pointer; border: 2px solid #dee2e6;"
-                           onclick="tampilGambar('images/<?php echo $data['foto']; ?>')">
+                           onclick="event.stopPropagation(); tampilGambar('images/<?php echo $data['foto']; ?>')">
                     <?php } else { ?>
                       <div style="width: 60px; height: 60px; background: #f8f9fa; border: 2px dashed #dee2e6; border-radius: 5px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
                         <i class="fas fa-image text-muted"></i>
                       </div>
                     <?php } ?>
                   </td>
-                  <td class="text-center">
-                    <div>
-                      <!-- tombol detail data -->
-                      <a href="?module=tampil_detail_barang&id=<?php echo $data['id_barang']; ?>" 
-                         class="btn btn-icon btn-round btn-primary btn-sm mr-md-1" 
-                         data-toggle="tooltip" data-placement="top" title="Detail">
-                        <i class="fas fa-clone fa-sm"></i>
-                      </a>
-                      <!-- tombol ubah data -->
-                      <a href="?module=form_ubah_barang&id=<?php echo $data['id_barang']; ?>" 
-                         class="btn btn-icon btn-round btn-secondary btn-sm mr-md-1" 
-                         data-toggle="tooltip" data-placement="top" title="Ubah">
-                        <i class="fas fa-pencil-alt fa-sm"></i>
-                      </a>
-                      <!-- tombol hapus data -->
-                      <a href="modules/barang/proses_hapus.php?id=<?php echo $data['id_barang']; ?>" 
-                         onclick="return confirm('Anda yakin ingin menghapus data barang <?php echo addslashes($data['nama_barang']); ?>?')" 
-                         class="btn btn-icon btn-round btn-danger btn-sm" 
-                         data-toggle="tooltip" data-placement="top" title="Hapus">
-                        <i class="fas fa-trash fa-sm"></i>
-                      </a>
+                </tr>
+                <!-- Row untuk aksi yang akan muncul/tersembunyi -->
+                <tr class="hide-table-padding aksi-row" style="display:none;">
+                  <td></td>
+                  <td colspan="7" style="border-top:1px solid #dee2e6; background:#f8f9fa; padding:16px 24px;">
+                    <div id="aksi-<?php echo $idBarang; ?>">
+                      <div class="row">
+                        <div class="col-12">
+                          <div class="d-flex flex-wrap">
+                            <!-- tombol detail data -->
+                            <a href="?module=tampil_detail_barang&id=<?php echo $data['id_barang']; ?>" 
+                               class="btn btn-primary btn-sm mr-2 mb-2">
+                              <i class="fas fa-clone fa-sm mr-1"></i> Detail
+                            </a>
+                            <!-- tombol ubah data -->
+                            <a href="?module=form_ubah_barang&id=<?php echo $data['id_barang']; ?>" 
+                               class="btn btn-secondary btn-sm mr-2 mb-2">
+                              <i class="fas fa-pencil-alt fa-sm mr-1"></i> Ubah
+                            </a>
+                            <!-- tombol hapus data -->
+                            <a href="modules/barang/proses_hapus.php?id=<?php echo $data['id_barang']; ?>" 
+                               onclick="return confirm('Anda yakin ingin menghapus data barang <?php echo addslashes($data['nama_barang']); ?>?')" 
+                               class="btn btn-danger btn-sm mb-2">
+                              <i class="fas fa-trash fa-sm mr-1"></i> Hapus
+                            </a>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </td>
                 </tr>
@@ -232,6 +239,29 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
     </div>
   </div>
 
+  <!-- CSS untuk styling accordion -->
+  <style>
+    .hide-table-padding td { 
+      padding: 0 !important; 
+      background: #fff; 
+    }
+    .aksi-row { 
+      background: #f8f9fa; 
+    }
+    .accordion-toggle.table-active, 
+    .accordion-toggle:active, 
+    .accordion-toggle:focus { 
+      background: #e9ecef !important; 
+    }
+    .accordion-toggle:hover {
+      background: #f8f9fa !important;
+    }
+    .accordion-toggle.collapsed {
+      cursor: pointer;
+    }
+  </style>
+
+  <!-- JavaScript untuk accordion functionality -->
   <script>
   function tampilGambar(src) {
     document.getElementById("previewImg").src = src;
@@ -241,6 +271,54 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
   // Initialize tooltips
   $(document).ready(function() {
     $('[data-toggle="tooltip"]').tooltip();
+  });
+
+  // Accordion functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    var toggles = document.querySelectorAll('.accordion-toggle');
+    var aksiRows = document.querySelectorAll('.aksi-row');
+    var lastOpen = null;
+    
+    toggles.forEach(function(toggle) {
+      toggle.addEventListener('click', function(e) {
+        var next = toggle.nextElementSibling;
+        
+        // Tutup semua dulu
+        aksiRows.forEach(function(row) { 
+          row.style.display = 'none'; 
+        });
+        toggles.forEach(function(t) { 
+          t.classList.remove('table-active'); 
+          t.classList.add('collapsed'); 
+        });
+        
+        // Toggle baris ini
+        if (lastOpen === next) {
+          lastOpen = null;
+        } else {
+          next.style.display = 'table-row';
+          toggle.classList.add('table-active');
+          toggle.classList.remove('collapsed');
+          lastOpen = next;
+        }
+        
+        e.stopPropagation();
+      });
+    });
+    
+    // Tutup semua jika klik di luar
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.accordion-toggle') && !e.target.closest('.aksi-row')) {
+        aksiRows.forEach(function(row) { 
+          row.style.display = 'none'; 
+        });
+        toggles.forEach(function(t) { 
+          t.classList.remove('table-active'); 
+          t.classList.add('collapsed'); 
+        });
+        lastOpen = null;
+      }
+    });
   });
   </script>
 
