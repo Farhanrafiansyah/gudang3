@@ -117,7 +117,6 @@ function getHariIndonesia($tanggal) {
                 <th class="text-center">Satuan</th>
                 <th class="text-center">Jenis</th>
                 <th class="text-center">Dibuat Oleh</th>
-                <th class="text-center">Email</th>
                 <th class="text-center">Status</th>
               </tr>
             </thead>
@@ -203,15 +202,6 @@ function getHariIndonesia($tanggal) {
                         echo '<span class="badge badge-info">' . htmlspecialchars($data['nama_user']) . '</span>';
                       } else {
                         echo '<span class="badge badge-secondary">Tidak diketahui</span>';
-                      }
-                    ?>
-                  </td>
-                  <td class="text-center">
-                    <?php 
-                      if (!empty($data['user_email'])) {
-                        echo '<small>' . htmlspecialchars($data['user_email']) . '</small>';
-                      } else {
-                        echo '<small class="text-muted">-</small>';
                       }
                     ?>
                   </td>

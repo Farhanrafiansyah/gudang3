@@ -3,6 +3,7 @@ session_start();
 
 // Panggil koneksi database
 require_once "../../config/database.php";
+require_once "../../libs/EmailNotificationService.php";
 
 if (isset($_POST['simpan'])) {
     // Ambil data dari formulir
@@ -145,6 +146,46 @@ if (isset($_POST['simpan'])) {
 
     // Commit transaksi
     mysqli_commit($mysqli);
+    
+    // Send email notification
+    try {
+        // Get user and item details for email
+        $user_query = mysqli_query($mysqli, "SELECT nama_user, email FROM tbl_user WHERE id_user = '$created_by'");
+        $user_data = mysqli_fetch_assoc($user_query);
+        
+        $item_query = mysqli_query($mysqli, "SELECT b.nama_barang, s.nama_satuan 
+                                           FROM tbl_barang b 
+                                           INNER JOIN tbl_satuan s ON b.satuan = s.id_satuan 
+                                           WHERE b.id_barang = '$barang'");
+        $item_data = mysqli_fetch_assoc($item_query);
+        
+        if ($user_data && $item_data && !empty($user_data['email'])) {
+            $emailService = new EmailNotificationService();
+            
+            $emailData = [
+                'id_transaksi' => $id_transaksi,
+                'tanggal' => $tanggal_formatted,
+                'nama_barang' => $item_data['nama_barang'],
+                'jumlah' => $jumlah,
+                'satuan' => $item_data['nama_satuan'],
+                'jenis' => $jenis,
+                'serial_number' => $serial_number,
+                'user_name' => $user_data['nama_user'],
+                'user_email' => $user_data['email']
+            ];
+            
+            $emailSent = $emailService->sendOutgoingGoodsNotification($emailData);
+            
+            if ($emailSent) {
+                error_log("Email notification sent for transaction: $id_transaksi");
+            } else {
+                error_log("Failed to send email notification for transaction: $id_transaksi");
+            }
+        }
+    } catch (Exception $emailException) {
+        // Don't fail the transaction if email fails
+        error_log("Email notification error: " . $emailException->getMessage());
+    }
 
         // Set pesan sukses
         $_SESSION['pesan'] = '<div class="alert alert-notify alert-success alert-dismissible fade show" role="alert">

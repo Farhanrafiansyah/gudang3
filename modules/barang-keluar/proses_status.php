@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once "../../config/database.php";
+require_once "../../libs/EmailNotificationService.php";
 
 // ===== HANDLER UNTUK GET REQUEST (dari link Setujui/Tolak) =====
 if (isset($_GET['id']) && isset($_GET['status'])) {
@@ -138,6 +139,51 @@ if (isset($_GET['id']) && isset($_GET['status'])) {
     mysqli_commit($mysqli);
     // Pastikan autocommit dikembalikan sebelum redirect
     mysqli_autocommit($mysqli, TRUE);
+    
+    // Send status update email notification
+    try {
+        // Get user and item details for email
+        $user_query = mysqli_query($mysqli, "SELECT u.nama_user, u.email 
+                                            FROM tbl_user u 
+                                            INNER JOIN tbl_barang_keluar bk ON u.id_user = bk.created_by 
+                                            WHERE bk.id_transaksi = '$id_transaksi'");
+        $user_data = mysqli_fetch_assoc($user_query);
+        
+        $item_query = mysqli_query($mysqli, "SELECT b.nama_barang, s.nama_satuan 
+                                           FROM tbl_barang b 
+                                           INNER JOIN tbl_satuan s ON b.satuan = s.id_satuan 
+                                           WHERE b.id_barang = '$id_barang'");
+        $item_data = mysqli_fetch_assoc($item_query);
+        
+        if ($user_data && $item_data && !empty($user_data['email'])) {
+            $emailService = new EmailNotificationService();
+            
+            $emailData = [
+                'id_transaksi' => $id_transaksi,
+                'tanggal' => $data_current['tanggal'],
+                'nama_barang' => $item_data['nama_barang'],
+                'jumlah' => $jumlah,
+                'satuan' => $item_data['nama_satuan'],
+                'jenis' => $jenis,
+                'serial_number' => $data_current['serial_number'],
+                'user_name' => $user_data['nama_user'],
+                'user_email' => $user_data['email'],
+                'status' => $status_baru,
+                'admin_note' => ''
+            ];
+            
+            $emailSent = $emailService->sendStatusUpdateNotification($emailData);
+            
+            if ($emailSent) {
+                error_log("Status update email sent for transaction: $id_transaksi");
+            } else {
+                error_log("Failed to send status update email for transaction: $id_transaksi");
+            }
+        }
+    } catch (Exception $emailException) {
+        // Don't fail the transaction if email fails
+        error_log("Status update email notification error: " . $emailException->getMessage());
+    }
         
     // Set pesan sukses
         $pesan_stok = '';
