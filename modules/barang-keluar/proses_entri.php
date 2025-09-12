@@ -14,6 +14,9 @@ if (isset($_POST['simpan'])) {
     $serial_number = isset($_POST['serial_number']) ? mysqli_real_escape_string($mysqli, $_POST['serial_number']) : null;
     $id_rak = isset($_POST['id_rak']) && !empty($_POST['id_rak']) ? mysqli_real_escape_string($mysqli, $_POST['id_rak']) : null;
     $id_keranjang = isset($_POST['id_keranjang']) && !empty($_POST['id_keranjang']) ? mysqli_real_escape_string($mysqli, $_POST['id_keranjang']) : null;
+    
+    // Get current user ID from session
+    $created_by = isset($_SESSION['id_user']) ? $_SESSION['id_user'] : null;
 
     // PERBAIKAN: Konversi tanggal dari dd-mm-yyyy ke yyyy-mm-dd
     $tanggal_parts = explode('-', $tanggal);
@@ -86,26 +89,26 @@ if (isset($_POST['simpan'])) {
         if ($is_modem && !empty($serial_number)) {
             // Untuk modem dengan serial number
             if ($id_rak && $id_keranjang) {
-                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, serial_number, jumlah, jenis, status, id_rak, id_keranjang) 
-                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$serial_number', '$jumlah', '$jenis', 'Menunggu Persetujuan', '$id_rak', '$id_keranjang')";
+                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, serial_number, jumlah, jenis, status, id_rak, id_keranjang, created_by) 
+                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$serial_number', '$jumlah', '$jenis', 'Menunggu Persetujuan', '$id_rak', '$id_keranjang', '$created_by')";
             } elseif ($id_rak) {
-                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, serial_number, jumlah, jenis, status, id_rak) 
-                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$serial_number', '$jumlah', '$jenis', 'Menunggu Persetujuan', '$id_rak')";
+                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, serial_number, jumlah, jenis, status, id_rak, created_by) 
+                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$serial_number', '$jumlah', '$jenis', 'Menunggu Persetujuan', '$id_rak', '$created_by')";
             } else {
-                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, serial_number, jumlah, jenis, status) 
-                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$serial_number', '$jumlah', '$jenis', 'Menunggu Persetujuan')";
+                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, serial_number, jumlah, jenis, status, created_by) 
+                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$serial_number', '$jumlah', '$jenis', 'Menunggu Persetujuan', '$created_by')";
             }
         } else {
             // Untuk barang non-modem
             if ($id_rak && $id_keranjang) {
-                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, jumlah, jenis, status, id_rak, id_keranjang) 
-                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$jumlah', '$jenis', 'Menunggu Persetujuan', '$id_rak', '$id_keranjang')";
+                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, jumlah, jenis, status, id_rak, id_keranjang, created_by) 
+                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$jumlah', '$jenis', 'Menunggu Persetujuan', '$id_rak', '$id_keranjang', '$created_by')";
             } elseif ($id_rak) {
-                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, jumlah, jenis, status, id_rak) 
-                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$jumlah', '$jenis', 'Menunggu Persetujuan', '$id_rak')";
+                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, jumlah, jenis, status, id_rak, created_by) 
+                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$jumlah', '$jenis', 'Menunggu Persetujuan', '$id_rak', '$created_by')";
             } else {
-                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, jumlah, jenis, status) 
-                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$jumlah', '$jenis', 'Menunggu Persetujuan')";
+                $query_insert = "INSERT INTO tbl_barang_keluar (id_transaksi, tanggal, barang, jumlah, jenis, status, created_by) 
+                                VALUES ('$id_transaksi', '$tanggal_formatted', '$barang', '$jumlah', '$jenis', 'Menunggu Persetujuan', '$created_by')";
             }
         }
 

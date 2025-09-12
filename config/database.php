@@ -2,7 +2,7 @@
 // deklarasi parameter koneksi database
 $host     = "localhost";            // server database, default “localhost” atau “127.0.0.1”
 $username = "root";                 // username database, default “root”
-$password = "Bismillah2018!";                     // password database, default kosong
+$password = "";                     // password database, default kosong
 $database = "gudang"; // memilih database yang akan digunakan
 
 // buat koneksi database

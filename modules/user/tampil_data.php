@@ -60,6 +60,20 @@ else {
               </button>
             </div>';
     }
+    // jika pesan = 5
+    elseif ($_GET['pesan'] == 5) {
+      // ambil data GET dari proses simpan/ubah
+      $email = $_GET['email'];
+      // tampilkan pesan gagal simpan data
+      echo '<div class="alert alert-notify alert-danger alert-dismissible fade show" role="alert">
+              <span data-notify="icon" class="fas fa-times"></span> 
+              <span data-notify="title" class="text-danger">Gagal!</span> 
+              <span data-notify="message">Email <strong>' . $email . '</strong> sudah ada. Silahkan ganti email yang Anda masukan.</span>
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>';
+    }
   }
 ?>
   <div class="panel-header bg-secondary-gradient">
@@ -102,6 +116,7 @@ else {
                 <th class="text-center">No.</th>
                 <th class="text-center">Nama User</th>
                 <th class="text-center">Username</th>
+                <th class="text-center">Email</th>
                 <th class="text-center">Hak Akses</th>
                 <th class="text-center">Aksi</th>
               </tr>
@@ -111,7 +126,7 @@ else {
               // variabel untuk nomor urut tabel
               $no = 1;
               // sql statement untuk menampilkan data dari tabel "tbl_user"
-              $query = mysqli_query($mysqli, "SELECT id_user, nama_user, username, hak_akses FROM tbl_user ORDER BY id_user DESC")
+              $query = mysqli_query($mysqli, "SELECT id_user, nama_user, username, email, hak_akses FROM tbl_user ORDER BY id_user DESC")
                                               or die('Ada kesalahan pada query tampil data : ' . mysqli_error($mysqli));
               // ambil data hasil query
               while ($data = mysqli_fetch_assoc($query)) { ?>
@@ -120,6 +135,7 @@ else {
                   <td width="30" class="text-center"><?php echo $no++; ?></td>
                   <td width="180"><?php echo $data['nama_user']; ?></td>
                   <td width="180"><?php echo $data['username']; ?></td>
+                  <td width="200"><?php echo $data['email']; ?></td>
                   <td width="100"><?php echo $data['hak_akses']; ?></td>
                   <td width="70" class="text-center">
                     <div>

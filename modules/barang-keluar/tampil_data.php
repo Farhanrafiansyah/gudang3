@@ -116,6 +116,8 @@ function getHariIndonesia($tanggal) {
                 <th class="text-center">Jumlah Keluar</th>
                 <th class="text-center">Satuan</th>
                 <th class="text-center">Jenis</th>
+                <th class="text-center">Dibuat Oleh</th>
+                <th class="text-center">Email</th>
                 <th class="text-center">Status</th>
               </tr>
             </thead>
@@ -123,14 +125,16 @@ function getHariIndonesia($tanggal) {
               <?php
               $no = 1;
               $query = mysqli_query($mysqli, "
-  SELECT a.id_transaksi, a.tanggal, a.barang AS id_barang, a.jumlah, a.jenis, a.status, a.serial_number,
+  SELECT a.id_transaksi, a.tanggal, a.barang AS id_barang, a.jumlah, a.jenis, a.status, a.serial_number, a.created_by,
          b.nama_barang, b.foto, b.serial_number as barang_serial_number, c.nama_satuan,
-         r.nama_rak, r.lokasi as lokasi_rak, k.nama_keranjang, k.kondisi as kondisi_keranjang
+         r.nama_rak, r.lokasi as lokasi_rak, k.nama_keranjang, k.kondisi as kondisi_keranjang,
+         u.nama_user, u.email as user_email
   FROM tbl_barang_keluar AS a
   INNER JOIN tbl_barang AS b ON a.barang = b.id_barang
   INNER JOIN tbl_satuan AS c ON b.satuan = c.id_satuan
   LEFT JOIN tbl_rak AS r ON a.id_rak = r.id_rak
   LEFT JOIN tbl_keranjang AS k ON a.id_keranjang = k.id_keranjang
+  LEFT JOIN tbl_user AS u ON a.created_by = u.id_user
   ORDER BY a.id_transaksi DESC
 ") or die('Ada kesalahan pada query tampil data: ' . mysqli_error($mysqli));
 
@@ -194,6 +198,24 @@ function getHariIndonesia($tanggal) {
                   <td class="text-center"><?php echo htmlspecialchars($data['nama_satuan']); ?></td>
                   <td class="text-center"><?php echo htmlspecialchars($jenis); ?></td>
                   <td class="text-center">
+                    <?php 
+                      if (!empty($data['nama_user'])) {
+                        echo '<span class="badge badge-info">' . htmlspecialchars($data['nama_user']) . '</span>';
+                      } else {
+                        echo '<span class="badge badge-secondary">Tidak diketahui</span>';
+                      }
+                    ?>
+                  </td>
+                  <td class="text-center">
+                    <?php 
+                      if (!empty($data['user_email'])) {
+                        echo '<small>' . htmlspecialchars($data['user_email']) . '</small>';
+                      } else {
+                        echo '<small class="text-muted">-</small>';
+                      }
+                    ?>
+                  </td>
+                  <td class="text-center">
                     <?php
                       if ($status == 'Menunggu Persetujuan') {
                         echo '<span class="badge badge-warning">Menunggu Persetujuan</span>';
@@ -209,7 +231,7 @@ function getHariIndonesia($tanggal) {
                 </tr>
                 <tr class="hide-table-padding aksi-row" style="display:none;">
                   <td></td>
-                  <td colspan="11" style="border-top:1px solid #dee2e6; background:#f8f9fa; padding:16px 24px;"> <!-- Update colspan menjadi 11 -->
+                  <td colspan="13" style="border-top:1px solid #dee2e6; background:#f8f9fa; padding:16px 24px;"> <!-- Update colspan menjadi 13 -->
                     <div id="aksi-<?php echo $idTransaksi; ?>">
                       <div class="row">
                         <div class="col-12">

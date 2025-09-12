@@ -13,7 +13,7 @@ else {
     $id_user = $_GET['id'];
 
     // sql statement untuk menampilkan data dari tabel "tbl_user" berdasarkan "id_user"
-    $query = mysqli_query($mysqli, "SELECT id_user, nama_user, username, hak_akses FROM tbl_user WHERE id_user='$id_user'")
+    $query = mysqli_query($mysqli, "SELECT id_user, nama_user, username, email, hak_akses FROM tbl_user WHERE id_user='$id_user'")
                                     or die('Ada kesalahan pada query tampil data : ' . mysqli_error($mysqli));
     // ambil data hasil query
     $data = mysqli_fetch_assoc($query);
@@ -57,6 +57,12 @@ else {
             <label>Username <span class="text-danger">*</span></label>
             <input type="text" name="username" class="form-control" autocomplete="off" value="<?php echo $data['username']; ?>" required>
             <div class="invalid-feedback">Username tidak boleh kosong.</div>
+          </div>
+
+          <div class="form-group col-lg-5">
+            <label>Email <span class="text-danger">*</span></label>
+            <input type="email" name="email" class="form-control" autocomplete="off" value="<?php echo $data['email']; ?>" required>
+            <div class="invalid-feedback">Email tidak boleh kosong atau tidak valid.</div>
           </div>
 
           <div class="form-group col-lg-5">

@@ -49,7 +49,7 @@
       echo '<div class="alert alert-notify alert-danger alert-dismissible fade show" role="alert">
               <span data-notify="icon" class="fas fa-times"></span> 
               <span data-notify="title" class="text-danger">Gagal Login!</span> 
-              <span data-notify="message">Username atau Password salah. Cek kembali Username dan Password Anda.</span>
+              <span data-notify="message">Username/Email atau Password salah. Cek kembali Username/Email dan Password Anda.</span>
               <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
@@ -93,8 +93,8 @@
         <div class="form-group form-floating-label">
           <div class="user-icon"><i class="fas fas fa-user"></i></div>
           <input type="text" id="username" name="username" class="form-control input-border-bottom" autocomplete="off" required>
-          <label for="username" class="placeholder">Username</label>
-          <div class="invalid-feedback">Username tidak boleh kosong.</div>
+          <label for="username" class="placeholder">Username atau Email</label>
+          <div class="invalid-feedback">Username atau email tidak boleh kosong.</div>
         </div>
 
         <div class="form-group form-floating-label">

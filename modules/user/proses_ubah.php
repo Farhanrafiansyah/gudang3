@@ -18,21 +18,29 @@ else {
     $id_user   = mysqli_real_escape_string($mysqli, $_POST['id_user']);
     $nama_user = mysqli_real_escape_string($mysqli, trim($_POST['nama_user']));
     $username  = mysqli_real_escape_string($mysqli, trim($_POST['username']));
+    $email     = mysqli_real_escape_string($mysqli, trim($_POST['email']));
     $password  = mysqli_real_escape_string($mysqli, $_POST['password']);
     $hak_akses = mysqli_real_escape_string($mysqli, trim($_POST['hak_akses']));
 
-    // mengecek "username" untuk mencegah data duplikat
-    // sql statement untuk menampilkan data "username" dari tabel "tbl_user" berdasarkan input "username"
-    $query = mysqli_query($mysqli, "SELECT username FROM tbl_user WHERE username='$username' AND id_user!='$id_user'")
+    // mengecek "username" dan "email" untuk mencegah data duplikat
+    // sql statement untuk menampilkan data "username" dan "email" dari tabel "tbl_user" berdasarkan input "username" atau "email"
+    $query = mysqli_query($mysqli, "SELECT username, email FROM tbl_user WHERE (username='$username' OR email='$email') AND id_user!='$id_user'")
                                     or die('Ada kesalahan pada query tampil data : ' . mysqli_error($mysqli));
     // ambil jumlah baris data hasil query
     $rows = mysqli_num_rows($query);
 
     // cek hasil query
-    // jika "username" sudah ada di tabel "tbl_user"
+    // jika "username" atau "email" sudah ada di tabel "tbl_user"
     if ($rows <> 0) {
-      // alihkan ke halaman user dan tampilkan pesan gagal ubah data
-      header("location: ../../main.php?module=user&pesan=4&username=$username");
+      // ambil data yang duplikat
+      $data = mysqli_fetch_assoc($query);
+      if ($data['username'] == $username) {
+        // alihkan ke halaman user dan tampilkan pesan gagal ubah data untuk username
+        header("location: ../../main.php?module=user&pesan=4&username=$username");
+      } else {
+        // alihkan ke halaman user dan tampilkan pesan gagal ubah data untuk email
+        header("location: ../../main.php?module=user&pesan=5&email=$email");
+      }
     }
     // jika "username" belum ada di tabel "tbl_user"
     else {
@@ -41,7 +49,7 @@ else {
       if (empty($password)) {
         // sql statement untuk update data di tabel "tbl_user" berdasarkan "id_user"
         $update = mysqli_query($mysqli, "UPDATE tbl_user
-                                         SET nama_user='$nama_user', username='$username', hak_akses='$hak_akses'
+                                         SET nama_user='$nama_user', username='$username', email='$email', hak_akses='$hak_akses'
                                          WHERE id_user='$id_user'")
                                          or die('Ada kesalahan pada query update : ' . mysqli_error($mysqli));
       }
@@ -57,7 +65,7 @@ else {
 
         // sql statement untuk update data di tabel "tbl_user" berdasarkan "id_user"
         $update = mysqli_query($mysqli, "UPDATE tbl_user
-                                         SET nama_user='$nama_user', username='$username', password='$password_hash', hak_akses='$hak_akses'
+                                         SET nama_user='$nama_user', username='$username', email='$email', password='$password_hash', hak_akses='$hak_akses'
                                          WHERE id_user='$id_user'")
                                          or die('Ada kesalahan pada query update : ' . mysqli_error($mysqli));
       }

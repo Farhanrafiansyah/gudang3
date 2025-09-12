@@ -46,6 +46,12 @@ else { ?>
           </div>
 
           <div class="form-group col-lg-5">
+            <label>Email <span class="text-danger">*</span></label>
+            <input type="email" name="email" class="form-control" autocomplete="off" required>
+            <div class="invalid-feedback">Email tidak boleh kosong atau tidak valid.</div>
+          </div>
+
+          <div class="form-group col-lg-5">
             <label>Password <span class="text-danger">*</span></label>
             <input type="password" name="password" class="form-control" autocomplete="off" required>
             <div class="invalid-feedback">Password tidak boleh kosong.</div>
