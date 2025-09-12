@@ -33,7 +33,7 @@ else { ?>
     <title>Aplikasi Persediaan Barang Gudang Material dengan PHP 8 dan MySQLi</title>
 
     <!-- Favicon icon -->
-    <link rel="icon" href="assets/img/favicon.png" type="image/x-icon" />
+    <link rel="icon" href="assets/img/logo.jpg" type="image/x-icon" />
 
     <!-- Fonts and icons -->
     <script src="assets/js/plugin/webfont/webfont.min.js"></script>
@@ -69,14 +69,15 @@ else { ?>
     <div class="wrapper">
       <div class="main-header">
         <!-- Logo Header -->
-        <div class="logo-header" data-background-color="purple">
+        <div class="logo-header" data-background-color="blue">
           <!-- Logo Brand -->
          <a href="?module=dashboard" class="logo">
   <div class="navbar-brand">
     <span>
       <img src="assets/img/logo.jpg" alt="Logo" style="height:25px; margin-left:5px;">
     </span>
-    <span class="text-white brand-text">Gudang RAFATEK</span>
+    <span class="text-white brand-text" style="display:inline-block; font-size:14px;">Gudang RAFATEK</span>
+
   </div>
 </a>
 
@@ -96,7 +97,7 @@ else { ?>
         <!-- End Logo Header -->
 
         <!-- Navbar Header -->
-        <nav class="navbar navbar-header navbar-expand-lg" data-background-color="purple2">
+        <nav class="navbar navbar-header navbar-expand-lg" data-background-color="blue2">
           <div class="container-fluid">
             <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
               <!-- data user login -->

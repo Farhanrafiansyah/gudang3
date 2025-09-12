@@ -81,11 +81,11 @@ var statisticsChart = new Chart(ctx, {
 			data: [256, 230, 245, 287, 240, 250, 230, 295, 331, 431, 456, 521]
 		}, {
 			label: "Active Users",
-			borderColor: '#177dff',
+			borderColor: '#0741ad',
 			pointBackgroundColor: 'rgba(23, 125, 255, 0.6)',
 			pointRadius: 0,
 			backgroundColor: 'rgba(23, 125, 255, 0.4)',
-			legendColor: '#177dff',
+			legendColor: '#0741ad',
 			fill: true,
 			borderWidth: 2,
 			data: [542, 480, 430, 550, 530, 453, 380, 434, 568, 610, 700, 900]

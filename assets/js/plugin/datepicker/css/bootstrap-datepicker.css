@@ -295,15 +295,15 @@
 .datepicker table tr td.active.disabled,
 .datepicker table tr td.active.disabled:hover {
   background-color: #006dcc;
-  background-image: -moz-linear-gradient(to bottom, #1409b0, #1204de);
-  background-image: -ms-linear-gradient(to bottom, #1409b0, #1204de);
-  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#1409b0), to(#1204de));
-  background-image: -webkit-linear-gradient(to bottom, #1409b0, #1204de);
-  background-image: -o-linear-gradient(to bottom, #1409b0, #1204de);
-  background-image: linear-gradient(to bottom, #1409b0, #1204de);
+  background-image: -moz-linear-gradient(to bottom, #0741ad, #0741ad);
+  background-image: -ms-linear-gradient(to bottom, #0741ad, #0741ad);
+  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#0741ad), to(#0741ad));
+  background-image: -webkit-linear-gradient(to bottom, #0741ad, #0741ad);
+  background-image: -o-linear-gradient(to bottom, #0741ad, #0741ad);
+  background-image: linear-gradient(to bottom, #0741ad, #0741ad);
   background-repeat: repeat-x;
-  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#1409b0', endColorstr='#1204de', GradientType=0);
-  border-color: #1204de #1204de #1409b0;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#0741ad', endColorstr='#0741ad', GradientType=0);
+  border-color: #0741ad #0741ad #0741ad;
   border-color: rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.25);
   filter: progid:DXImageTransform.Microsoft.gradient(enabled=false);
   color: #fff;
@@ -329,7 +329,7 @@
 .datepicker table tr td.active:hover[disabled],
 .datepicker table tr td.active.disabled[disabled],
 .datepicker table tr td.active.disabled:hover[disabled] {
-  background-color: #1204de;
+  background-color: #0741ad;
 }
 .datepicker table tr td.active:active,
 .datepicker table tr td.active:hover:active,
@@ -339,7 +339,7 @@
 .datepicker table tr td.active:hover.active,
 .datepicker table tr td.active.disabled.active,
 .datepicker table tr td.active.disabled:hover.active {
-  background-color: #1409b0 \9;
+  background-color: #0741ad \9;
 }
 .datepicker table tr td span {
   display: block;
@@ -368,15 +368,15 @@
 .datepicker table tr td span.active.disabled,
 .datepicker table tr td span.active.disabled:hover {
   background-color: #006dcc;
-  background-image: -moz-linear-gradient(to bottom, #1409b0, #1204de);
-  background-image: -ms-linear-gradient(to bottom, #1409b0, #1204de);
-  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#1409b0), to(#1204de));
-  background-image: -webkit-linear-gradient(to bottom, #1409b0, #1204de);
-  background-image: -o-linear-gradient(to bottom, #1409b0, #1204de);
-  background-image: linear-gradient(to bottom, #1409b0, #1204de);
+  background-image: -moz-linear-gradient(to bottom, #0741ad, #0741ad);
+  background-image: -ms-linear-gradient(to bottom, #0741ad, #0741ad);
+  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#0741ad), to(#0741ad));
+  background-image: -webkit-linear-gradient(to bottom, #0741ad, #0741ad);
+  background-image: -o-linear-gradient(to bottom, #0741ad, #0741ad);
+  background-image: linear-gradient(to bottom, #0741ad, #0741ad);
   background-repeat: repeat-x;
-  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#1409b0', endColorstr='#1204de', GradientType=0);
-  border-color: #1204de #1204de #1409b0;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#0741ad', endColorstr='#0741ad', GradientType=0);
+  border-color: #0741ad #0741ad #0741ad;
   border-color: rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.25);
   filter: progid:DXImageTransform.Microsoft.gradient(enabled=false);
   color: #fff;
@@ -402,7 +402,7 @@
 .datepicker table tr td span.active:hover[disabled],
 .datepicker table tr td span.active.disabled[disabled],
 .datepicker table tr td span.active.disabled:hover[disabled] {
-  background-color: #1204de;
+  background-color: #0741ad;
 }
 .datepicker table tr td span.active:active,
 .datepicker table tr td span.active:hover:active,
@@ -412,7 +412,7 @@
 .datepicker table tr td span.active:hover.active,
 .datepicker table tr td span.active.disabled.active,
 .datepicker table tr td span.active.disabled:hover.active {
-  background-color: #1409b0 \9;
+  background-color: #0741ad \9;
 }
 .datepicker table tr td span.old,
 .datepicker table tr td span.new {

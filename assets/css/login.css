@@ -1,12 +1,12 @@
 /*     	Login     */
 .login {
-  background: #1204de !important;
+  background: #0741ad !important;
   background: -webkit-linear-gradient(
     legacy-direction(-45deg),
-    #1409b0,
-    #2216c8
+    #0741ad,
+    #0741ad
   ) !important;
-  background: linear-gradient(-45deg, #1409b0, #2216c8) !important;
+  background: linear-gradient(-45deg, #0741ad, #0741ad) !important;
 }
 
 .login .wrapper.wrapper-login {
@@ -128,7 +128,7 @@
 }
 
 .form-floating-label .form-control.filled + .placeholder {
-  color: #1204de !important;
+  color: #0741ad !important;
 }
 
 .form-floating-label .form-control ::-webkit-input-placeholder {

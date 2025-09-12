@@ -34,7 +34,7 @@
 	text-align: center;
 	border-top-left-radius: 5px;
 	border-bottom-left-radius: 5px;
-	border-right: 1px solid #177dff;
+	border-right: 1px solid #0741ad;
 	cursor: pointer;
 	color: #ffffff;
 	box-shadow: -5px 5px 20px rgba(69, 65, 78, 0.21);
@@ -119,7 +119,7 @@
 }
 
 .custom-template .img-pick:hover img, .custom-template .img-pick.active img{
-	border-color: #177dff;
+	border-color: #0741ad;
 }
 
 .demo .btn, .demo .progress{
@@ -228,13 +228,13 @@ body[data-background-color="dark"] .demo-icon .icon-class {
 	background-color: #1a2035;
 }
 .btnSwitch button[data-color="blue"] {
-	background-color: #1572E8;
+	background-color: #0741ad;
 }
 .btnSwitch button[data-color="purple"] {
-	background-color: #1204de;
+	background-color: #0741ad;
 }
 .btnSwitch button[data-color="light-blue"] {
-	background-color: #48ABF7;
+	background-color: #0741ad;
 }
 .btnSwitch button[data-color="green"] {
 	background-color: #31CE36;
@@ -249,13 +249,13 @@ body[data-background-color="dark"] .demo-icon .icon-class {
 	background-color: #1f283e;
 }
 .btnSwitch button[data-color="blue2"] {
-	background-color: #1269DB;
+	background-color: #0741ad;
 }
 .btnSwitch button[data-color="purple2"] {
-	background-color: #1409b0;
+	background-color: #0741ad;
 }
 .btnSwitch button[data-color="light-blue2"] {
-	background-color: #3697E1;
+	background-color: #0741ad;
 }
 .btnSwitch button[data-color="green2"] {
 	background-color: #2BB930;
